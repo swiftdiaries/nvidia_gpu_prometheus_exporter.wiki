@@ -12,6 +12,20 @@ Unlike some other similar exporters, it does not call the
 
 [[https://github.com/swiftdiaries/nvidia_gpu_prometheus_exporter/blob/master/gpu-design-doc.jpg|alt=designdoc]]
 
+### Objective
+GPU stats monitoring (https://github.com/swiftdiaries/nvidia_gpu_prometheus_exporter) is an important feature for training and serving. This document describes the design and implementation of components needed.
+### Background
+Monitoring is a crucial component that adds visibility into the infrastructure and it's (near) real-time performance. GPU stats in conjunction with Tensorboard will give a very strong insight into the process of training and separately serving.
+
+### Monitoring components
+#### Prometheus:
+Prometheus is widely used for monitoring k8s clusters.
+#### Nvidia GPU exporter:
+A prometheus exporter is needed so that Prometheus can pull GPU stats.
+#### Grafana:
+A dashboard to visualize Prometheus data.
+
+
 ## Building
 
 The repository includes `nvml.h`, so there are no special requirements from the
